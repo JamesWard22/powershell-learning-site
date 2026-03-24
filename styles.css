@@ -1,0 +1,104 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f4f8;
+    color: #333;
+}
+
+header {
+    background-color: #007acc;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.search-container {
+    margin-bottom: 30px;
+}
+
+#search {
+    padding: 12px;
+    width: 100%;
+    max-width: 500px;
+    border: 2px solid #007acc;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+}
+
+#search:focus {
+    border-color: #005a9e;
+}
+
+.category {
+    margin-bottom: 40px;
+}
+
+.category h2 {
+    color: #007acc;
+    border-bottom: 2px solid #007acc;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.commands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.command {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.command:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+.command h3 {
+    margin-top: 0;
+    color: #007acc;
+    font-size: 1.2em;
+}
+
+.command p {
+    margin: 10px 0;
+}
+
+.example {
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-left: 4px solid #007acc;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: 40px;
+}

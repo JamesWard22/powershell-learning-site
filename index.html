@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerShell Learning Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>PowerShell Learning Tool</h1>
+        <p>Your guide to mastering PowerShell commands</p>
+    </header>
+
+    <div class="container">
+        <div class="search-container">
+            <input type="text" id="search" placeholder="Search commands...">
+        </div>
+
+        <div id="commands">
+            <div class="category">
+                <h2>System Management</h2>
+                <div class="commands-grid">
+                    <div class="command" data-command="Get-Help">
+                        <h3>Get-Help</h3>
+                        <p><strong>Description:</strong> Displays information about PowerShell commands and concepts.</p>
+                        <p class="example"><strong>Example:</strong> Get-Help Get-Process</p>
+                    </div>
+                    <div class="command" data-command="Get-Process">
+                        <h3>Get-Process</h3>
+                        <p><strong>Description:</strong> Gets the processes that are running on the local computer.</p>
+                        <p class="example"><strong>Example:</strong> Get-Process | Where-Object { $_.CPU -gt 10 }</p>
+                    </div>
+                    <div class="command" data-command="Get-Service">
+                        <h3>Get-Service</h3>
+                        <p><strong>Description:</strong> Gets the services on the computer.</p>
+                        <p class="example"><strong>Example:</strong> Get-Service | Where-Object { $_.Status -eq 'Running' }</p>
+                    </div>
+                    <div class="command" data-command="Stop-Service">
+                        <h3>Stop-Service</h3>
+                        <p><strong>Description:</strong> Stops one or more running services.</p>
+                        <p class="example"><strong>Example:</strong> Stop-Service -Name spooler</p>
+                    </div>
+                    <div class="command" data-command="Start-Service">
+                        <h3>Start-Service</h3>
+                        <p><strong>Description:</strong> Starts one or more stopped services.</p>
+                        <p class="example"><strong>Example:</strong> Start-Service -Name wuauserv</p>
+                    </div>
+                    <div class="command" data-command="Restart-Service">
+                        <h3>Restart-Service</h3>
+                        <p><strong>Description:</strong> Stops and then starts one or more services.</p>
+                        <p class="example"><strong>Example:</strong> Restart-Service -Name bits</p>
+                    </div>
+                    <div class="command" data-command="Restart-Computer">
+                        <h3>Restart-Computer</h3>
+                        <p><strong>Description:</strong> Restarts the operating system on local and remote computers.</p>
+                        <p class="example"><strong>Example:</strong> Restart-Computer -ComputerName Server01</p>
+                    </div>
+                    <div class="command" data-command="Shutdown-Computer">
+                        <h3>Shutdown-Computer</h3>
+                        <p><strong>Description:</strong> Shuts down the local and remote computers.</p>
+                        <p class="example"><strong>Example:</strong> Shutdown-Computer -ComputerName Server01</p>
+                    </div>
+                    <div class="command" data-command="Get-EventLog">
+                        <h3>Get-EventLog</h3>
+                        <p><strong>Description:</strong> Gets the events in an event log, or a list of the event logs.</p>
+                        <p class="example"><strong>Example:</strong> Get-EventLog -LogName Application -Newest 10</p>
+                    </div>
+                    <div class="command" data-command="Get-HotFix">
+                        <h3>Get-HotFix</h3>
+                        <p><strong>Description:</strong> Gets the hotfixes that are installed on local or remote computers.</p>
+                        <p class="example"><strong>Example:</strong> Get-HotFix | Sort-Object -Property InstalledOn -Descending</p>
+                    </div>
+                    <div class="command" data-command="Get-ComputerInfo">
+                        <h3>Get-ComputerInfo</h3>
+                        <p><strong>Description:</strong> Gets a consolidated object of system and operating system properties.</p>
+                        <p class="example"><strong>Example:</strong> Get-ComputerInfo | Select-Object -Property WindowsProductName, WindowsVersion</p>
+                    </div>
+                    <div class="command" data-command="Get-Disk">
+                        <h3>Get-Disk</h3>
+                        <p><strong>Description:</strong> Gets one or more disks visible to the operating system.</p>
+                        <p class="example"><strong>Example:</strong> Get-Disk | Where-Object { $_.OperationalStatus -eq 'Online' }</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <h2>File and Folder Operations</h2>
+                <div class="commands-grid">
+                    <div class="command" data-command="Get-ChildItem">
+                        <h3>Get-ChildItem</h3>
+                        <p><strong>Description:</strong> Gets the items and child items in one or more specified locations.</p>
+                        <p class="example"><strong>Example:</strong> Get-ChildItem -Path C:\ -Recurse</p>
+                    </div>
+                    <div class="command" data-command="Copy-Item">
+                        <h3>Copy-Item</h3>
+                        <p><strong>Description:</strong> Copies an item from one location to another.</p>
+                        <p class="example"><strong>Example:</strong> Copy-Item -Path "C:\file.txt" -Destination "D:\file.txt"</p>
+                    </div>
+                    <div class="command" data-command="Move-Item">
+                        <h3>Move-Item</h3>
+                        <p><strong>Description:</strong> Moves an item from one location to another.</p>
+                        <p class="example"><strong>Example:</strong> Move-Item -Path "C:\file.txt" -Destination "D:\file.txt"</p>
+                    </div>
+                    <div class="command" data-command="Rename-Item">
+                        <h3>Rename-Item</h3>
+                        <p><strong>Description:</strong> Renames an item in a PowerShell provider namespace.</p>
+                        <p class="example"><strong>Example:</strong> Rename-Item -Path "C:\oldname.txt" -NewName "newname.txt"</p>
+                    </div>
+                    <div class="command" data-command="Remove-Item">
+                        <h3>Remove-Item</h3>
+                        <p><strong>Description:</strong> Deletes the specified items.</p>
+                        <p class="example"><strong>Example:</strong> Remove-Item -Path "C:\file.txt" -Confirm</p>
+                    </div>
+                    <div class="command" data-command="Test-Path">
+                        <h3>Test-Path</h3>
+                        <p><strong>Description:</strong> Determines whether all elements of a path exist.</p>
+                        <p class="example"><strong>Example:</strong> Test-Path "C:\Windows\System32"</p>
+                    </div>
+                    <div class="command" data-command="New-Item">
+                        <h3>New-Item</h3>
+                        <p><strong>Description:</strong> Creates a new file or folder.</p>
+                        <p class="example"><strong>Example:</strong> New-Item -Path "C:\example.txt" -ItemType File</p>
+                    </div>
+                    <div class="command" data-command="Set-Content">
+                        <h3>Set-Content</h3>
+                        <p><strong>Description:</strong> Writes or replaces the content in a file.</p>
+                        <p class="example"><strong>Example:</strong> Set-Content -Path "C:\example.txt" -Value "Hello World"</p>
+                    </div>
+                    <div class="command" data-command="Add-Content">
+                        <h3>Add-Content</h3>
+                        <p><strong>Description:</strong> Appends content to a file.</p>
+                        <p class="example"><strong>Example:</strong> Add-Content -Path "C:\example.txt" -Value "More text"</p>
+                    </div>
+                    <div class="command" data-command="Get-Content">
+                        <h3>Get-Content</h3>
+                        <p><strong>Description:</strong> Gets the content of a file.</p>
+                        <p class="example"><strong>Example:</strong> Get-Content -Path "C:\example.txt"</p>
+                    </div>
+                    <div class="command" data-command="Clear-Content">
+                        <h3>Clear-Content</h3>
+                        <p><strong>Description:</strong> Deletes the contents of a file, but not the file itself.</p>
+                        <p class="example"><strong>Example:</strong> Clear-Content -Path "C:\example.txt"</p>
+                    </div>
+                    <div class="command" data-command="Get-Item">
+                        <h3>Get-Item</h3>
+                        <p><strong>Description:</strong> Gets the item at the specified location.</p>
+                        <p class="example"><strong>Example:</strong> Get-Item -Path "C:\example.txt"</p>
+                    </div>
+                    <div class="command" data-command="Set-Item">
+                        <h3>Set-Item</h3>
+                        <p><strong>Description:</strong> Changes the value of an item to the value specified in the command.</p>
+                        <p class="example"><strong>Example:</strong> Set-Item -Path "C:\example.txt" -Value "New Value"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <h2>Networking</h2>
+                <div class="commands-grid">
+                    <div class="command" data-command="Test-Connection">
+                        <h3>Test-Connection</h3>
+                        <p><strong>Description:</strong> Sends ICMP echo request packets to one or more computers.</p>
+                        <p class="example"><strong>Example:</strong> Test-Connection -ComputerName google.com</p>
+                    </div>
+                    <div class="command" data-command="Get-NetAdapter">
+                        <h3>Get-NetAdapter</h3>
+                        <p><strong>Description:</strong> Gets the basic network adapter properties.</p>
+                        <p class="example"><strong>Example:</strong> Get-NetAdapter | Where-Object { $_.Status -eq 'Up' }</p>
+                    </div>
+                    <div class="command" data-command="Resolve-DnsName">
+                        <h3>Resolve-DnsName</h3>
+                        <p><strong>Description:</strong> Performs a DNS name resolution.</p>
+                        <p class="example"><strong>Example:</strong> Resolve-DnsName -Name www.microsoft.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <h2>Security and Permissions</h2>
+                <div class="commands-grid">
+                    <div class="command" data-command="Set-ExecutionPolicy">
+                        <h3>Set-ExecutionPolicy</h3>
+                        <p><strong>Description:</strong> Changes the user preference for the PowerShell execution policy.</p>
+                        <p class="example"><strong>Example:</strong> Set-ExecutionPolicy RemoteSigned</p>
+                    </div>
+                    <div class="command" data-command="Get-Acl">
+                        <h3>Get-Acl</h3>
+                        <p><strong>Description:</strong> Gets the security descriptor for a resource.</p>
+                        <p class="example"><strong>Example:</strong> Get-Acl -Path "C:\file.txt"</p>
+                    </div>
+                    <div class="command" data-command="Set-Acl">
+                        <h3>Set-Acl</h3>
+                        <p><strong>Description:</strong> Changes the security descriptor of a specified item.</p>
+                        <p class="example"><strong>Example:</strong> Set-Acl -Path "C:\file.txt" -AclObject $acl</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <h2>Remote Management</h2>
+                <div class="commands-grid">
+                    <div class="command" data-command="Invoke-Command">
+                        <h3>Invoke-Command</h3>
+                        <p><strong>Description:</strong> Runs commands on local and remote computers.</p>
+                        <p class="example"><strong>Example:</strong> Invoke-Command -ComputerName Server01 -ScriptBlock { Get-Process }</p>
+                    </div>
+                    <div class="command" data-command="Enter-PSSession">
+                        <h3>Enter-PSSession</h3>
+                        <p><strong>Description:</strong> Starts an interactive session with a remote computer.</p>
+                        <p class="example"><strong>Example:</strong> Enter-PSSession -ComputerName Server01</p>
+                    </div>
+                    <div class="command" data-command="New-PSSession">
+                        <h3>New-PSSession</h3>
+                        <p><strong>Description:</strong> Creates a persistent connection to a local or remote computer.</p>
+                        <p class="example"><strong>Example:</strong> New-PSSession -ComputerName Server01</p>
+                    </div>
+                    <div class="command" data-command="Remove-PSSession">
+                        <h3>Remove-PSSession</h3>
+                        <p><strong>Description:</strong> Closes one or more PowerShell sessions.</p>
+                        <p class="example"><strong>Example:</strong> Remove-PSSession -Id 1</p>
+                    </div>
+                    <div class="command" data-command="Get-PSSession">
+                        <h3>Get-PSSession</h3>
+                        <p><strong>Description:</strong> Gets the PowerShell sessions on the local or remote computer.</p>
+                        <p class="example"><strong>Example:</strong> Get-PSSession</p>
+                    </div>
+                    <div class="command" data-command="Invoke-CommandAsJob">
+                        <h3>Invoke-Command (as job)</h3>
+                        <p><strong>Description:</strong> Runs commands on remote computers as background jobs.</p>
+                        <p class="example"><strong>Example:</strong> Invoke-Command -ComputerName Server01 -ScriptBlock { Get-Process } -AsJob</p>
+                    </div>
+                    <div class="command" data-command="Receive-Job">
+                        <h3>Receive-Job</h3>
+                        <p><strong>Description:</strong> Gets the results of background jobs started by Invoke-Command or Start-Job.</p>
+                        <p class="example"><strong>Example:</strong> Receive-Job -Id 1</p>
+                    </div>
+                    <div class="command" data-command="Remove-Job">
+                        <h3>Remove-Job</h3>
+                        <p><strong>Description:</strong> Deletes PowerShell background jobs.</p>
+                        <p class="example"><strong>Example:</strong> Remove-Job -Id 1</p>
+                    </div>
+                    <div class="command" data-command="Get-Job">
+                        <h3>Get-Job</h3>
+                        <p><strong>Description:</strong> Gets background jobs that are running in the current session.</p>
+                        <p class="example"><strong>Example:</strong> Get-Job</p>
+                    </div>
+                    <div class="command" data-command="Start-Job">
+                        <h3>Start-Job</h3>
+                        <p><strong>Description:</strong> Starts a background job on the local computer.</p>
+                        <p class="example"><strong>Example:</strong> Start-Job -ScriptBlock { Get-Process }</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <h2>Scripting and Variables</h2>
+                <div class="commands-grid">
+                    <div class="command" data-command="Write-Host">
+                        <h3>Write-Host</h3>
+                        <p><strong>Description:</strong> Writes customized output to a host.</p>
+                        <p class="example"><strong>Example:</strong> Write-Host "Hello, World!" -ForegroundColor Green</p>
+                    </div>
+                    <div class="command" data-command="Write-Output">
+                        <h3>Write-Output</h3>
+                        <p><strong>Description:</strong> Sends the specified objects to the next command in the pipeline.</p>
+                        <p class="example"><strong>Example:</strong> Write-Output "This is output"</p>
+                    </div>
+                    <div class="command" data-command="Read-Host">
+                        <h3>Read-Host</h3>
+                        <p><strong>Description:</strong> Reads a line of input from the console.</p>
+                        <p class="example"><strong>Example:</strong> $name = Read-Host "Enter your name"</p>
+                    </div>
+                    <div class="command" data-command="Start-Process">
+                        <h3>Start-Process</h3>
+                        <p><strong>Description:</strong> Starts one or more processes on the local computer.</p>
+                        <p class="example"><strong>Example:</strong> Start-Process notepad.exe</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <h2>Common PowerShell Errors & Fixes</h2>
+                <div class="commands-grid">
+                    <div class="command" data-command="Unexpected string ending">
+                        <h3>Unexpected string ending</h3>
+                        <p><strong>Error:</strong> <span style="color:#c00">The string is missing the terminator: "</span></p>
+                        <p><strong>Cause:</strong> A string was started with a quote but not closed.</p>
+                        <p class="example"><strong>Example:</strong> Write-Host "Hello World</p>
+                        <p><strong>Fix:</strong> Ensure all strings have matching quotes.<br><span class="example">Write-Host "Hello World"</span></p>
+                    </div>
+                    <div class="command" data-command="Unexpected token">
+                        <h3>Unexpected token</h3>
+                        <p><strong>Error:</strong> <span style="color:#c00">Unexpected token 'foo' in expression or statement.</span></p>
+                        <p><strong>Cause:</strong> Typo, missing operator, or misplaced code.</p>
+                        <p class="example"><strong>Example:</strong> Get-Process foo bar</p>
+                        <p><strong>Fix:</strong> Use correct syntax or operators.<br><span class="example">Get-Process; foo; bar</span></p>
+                    </div>
+                    <div class="command" data-command="Cannot find path">
+                        <h3>Cannot find path</h3>
+                        <p><strong>Error:</strong> <span style="color:#c00">Cannot find path 'C:\Some\Path' because it does not exist.</span></p>
+                        <p><strong>Cause:</strong> The file or folder does not exist at the specified path.</p>
+                        <p class="example"><strong>Example:</strong> Get-Content C:\Fake\File.txt</p>
+                        <p><strong>Fix:</strong> Double-check the path and spelling. Use <span class="example">Test-Path</span> to verify existence.</p>
+                    </div>
+                    <div class="command" data-command="Access denied">
+                        <h3>Access denied</h3>
+                        <p><strong>Error:</strong> <span style="color:#c00">Access to the path is denied.</span></p>
+                        <p><strong>Cause:</strong> Insufficient permissions for the file, folder, or command.</p>
+                        <p class="example"><strong>Example:</strong> Remove-Item C:\Windows\System32\file.txt</p>
+                        <p><strong>Fix:</strong> Run PowerShell as Administrator or check file permissions.</p>
+                    </div>
+                    <div class="command" data-command="Not recognized as a cmdlet">
+                        <h3>Not recognized as a cmdlet</h3>
+                        <p><strong>Error:</strong> <span style="color:#c00">'foo' is not recognized as the name of a cmdlet, function, script file, or operable program.</span></p>
+                        <p><strong>Cause:</strong> Typo or missing module/import.</p>
+                        <p class="example"><strong>Example:</strong> Get-Proces</p>
+                        <p><strong>Fix:</strong> Check spelling or import the required module.<br><span class="example">Get-Process</span></p>
+                    </div>
+                    <div class="command" data-command="Missing argument">
+                        <h3>Missing argument</h3>
+                        <p><strong>Error:</strong> <span style="color:#c00">A positional parameter cannot be found that accepts argument 'foo'.</span></p>
+                        <p><strong>Cause:</strong> Required parameter is missing or misplaced.</p>
+                        <p class="example"><strong>Example:</strong> Get-Content</p>
+                        <p><strong>Fix:</strong> Provide the required argument.<br><span class="example">Get-Content C:\file.txt</span></p>
+                    </div>
+                    <div class="command" data-command="Cannot index into a null array">
+                        <h3>Cannot index into a null array</h3>
+                        <p><strong>Error:</strong> <span style="color:#c00">Cannot index into a null array.</span></p>
+                        <p><strong>Cause:</strong> Trying to access an array or object that is null or empty.</p>
+                        <p class="example"><strong>Example:</strong> $arr = $null; $arr[0]</p>
+                        <p><strong>Fix:</strong> Check if the variable is null before accessing.<br><span class="example">if ($arr) { $arr[0] }</span></p>
+                    </div>
+                    <div class="command" data-command="Assignment instead of comparison">
+                        <h3>Assignment instead of comparison</h3>
+                        <p><strong>Error:</strong> <span style="color:#c00">The assignment operator '=' should not be used to compare values. Use '==' or '-eq' instead.</span></p>
+                        <p><strong>Cause:</strong> Using '=' instead of '-eq' or '==' in a comparison.</p>
+                        <p class="example"><strong>Example:</strong> if ($a = 5) { ... }</p>
+                        <p><strong>Fix:</strong> Use '-eq' for comparison.<br><span class="example">if ($a -eq 5) { ... }</span></p>
+                    </div>
+                    <div class="command" data-command="Unexpected token 'else'">
+                        <h3>Unexpected token 'else'</h3>
+                        <p><strong>Error:</strong> <span style="color:#c00">Unexpected token 'else' in expression or statement.</span></p>
+                        <p><strong>Cause:</strong> Missing closing brace '}' before 'else'.</p>
+                        <p class="example"><strong>Example:</strong> if ($a -eq 1) { Write-Host 'One' } else { Write-Host 'Not one' }</p>
+                        <p><strong>Fix:</strong> Ensure all if blocks are properly closed.<br><span class="example">if ($a -eq 1) { Write-Host 'One' } else { Write-Host 'Not one' }</span></p>
+                    </div>
+                    <div class="command" data-command="Cannot convert value">
+                        <h3>Cannot convert value</h3>
+                        <p><strong>Error:</strong> <span style="color:#c00">Cannot convert value 'abc' to type 'System.Int32'.</span></p>
+                        <p><strong>Cause:</strong> Trying to assign or cast a value to the wrong type.</p>
+                        <p class="example"><strong>Example:</strong> [int]$num = 'abc'</p>
+                        <p><strong>Fix:</strong> Ensure the value matches the expected type.<br><span class="example">[int]$num = '123'</span></p>
+                    </div>
+                    <div class="command" data-command="Property not found">
+                        <h3>Property not found</h3>
+                        <p><strong>Error:</strong> <span style="color:#c00">The property 'foo' cannot be found on this object.</span></p>
+                        <p><strong>Cause:</strong> Trying to access a property that does not exist on the object.</p>
+                        <p class="example"><strong>Example:</strong> $obj = @{}; $obj.foo</p>
+                        <p><strong>Fix:</strong> Check the object's properties with <span class="example">Get-Member</span> or <span class="example">$obj | Format-List *</span>.</p>
+                    </div>
+                    <div class="command" data-command="Cannot call a method on a null value">
+                        <h3>Cannot call a method on a null value</h3>
+                        <p><strong>Error:</strong> <span style="color:#c00">You cannot call a method on a null-valued expression.</span></p>
+                        <p><strong>Cause:</strong> Attempting to call a method on a variable that is null.</p>
+                        <p class="example"><strong>Example:</strong> $str = $null; $str.ToUpper()</p>
+                        <p><strong>Fix:</strong> Check for null before calling methods.<br><span class="example">if ($str) { $str.ToUpper() }</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 PowerShell Learning Tool. Built for educational purposes.</p>
+    </footer>
+
+    <div id="copyScriptModal" class="hidden" style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.5);z-index:1000;display:flex;align-items:center;justify-content:center;">
+  <div style="background:white;padding:30px;border-radius:8px;max-width:600px;width:90vw;box-shadow:0 4px 16px rgba(0,0,0,0.2);position:relative;">
+    <button id="closeModalBtn" style="position:absolute;top:10px;right:10px;font-size:1.2em;">&times;</button>
+    <h2>Copy Script</h2>
+    <textarea id="scriptTextArea" style="width:100%;height:120px;font-family:'Courier New',monospace;font-size:15px;"># PowerShell script will appear here</textarea>
+    <button id="copyScriptBtn" style="margin-top:10px;padding:8px 18px;background:#007acc;color:white;border:none;border-radius:4px;cursor:pointer;">Copy to Clipboard</button>
+  </div>
+</div>
+
+<style>
+#copyScriptModal.hidden { display: none !important; }
+#copyScriptModal { transition: opacity 0.2s; }
+</style>
+
+<script>
+document.querySelectorAll('.command').forEach(card => {
+  card.addEventListener('click', function(e) {
+    // Prevent click on links/buttons inside card from triggering
+    if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.tagName === 'TEXTAREA') return;
+    const example = card.querySelector('.example');
+    const script = example ? example.textContent.replace(/^Example:\s*/i, '') : '# No script found';
+    document.getElementById('scriptTextArea').value = script;
+    document.getElementById('copyScriptModal').classList.remove('hidden');
+  });
+});
+document.getElementById('closeModalBtn').onclick = function() {
+  document.getElementById('copyScriptModal').classList.add('hidden');
+};
+document.getElementById('copyScriptBtn').onclick = function() {
+  const ta = document.getElementById('scriptTextArea');
+  ta.select();
+  document.execCommand('copy');
+};
+
+// Modal close on background click
+const modal = document.getElementById('copyScriptModal');
+modal.addEventListener('click', function(e) {
+  if (e.target === modal) {
+    modal.classList.add('hidden');
+  }
+});
+
+// ESC key closes modal
+window.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    modal.classList.add('hidden');
+  }
+});
+
+const searchInput = document.getElementById('search');
+const commandCards = document.querySelectorAll('.command');
+
+searchInput.addEventListener('input', function() {
+  const query = this.value.toLowerCase();
+  let anyVisible = false;
+  commandCards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    if (text.includes(query)) {
+      card.classList.remove('hidden');
+      anyVisible = true;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+  let addBtn = document.getElementById('addSearchBtn');
+  if (!anyVisible && query.length > 0) {
+    if (!addBtn) {
+      addBtn = document.createElement('button');
+      addBtn.id = 'addSearchBtn';
+      addBtn.textContent = 'Add as new card';
+      addBtn.style = 'margin:20px auto;display:block;padding:10px 20px;background:#007acc;color:white;border:none;border-radius:5px;cursor:pointer;';
+      addBtn.onclick = function() {
+        let bestCategory = 'Other';
+        if (query.includes('file') || query.includes('folder') || query.includes('content')) bestCategory = 'File and Folder Operations';
+        else if (query.includes('remote') || query.includes('session') || query.includes('job')) bestCategory = 'Remote Management';
+        else if (query.includes('service') || query.includes('process') || query.includes('event') || query.includes('computer')) bestCategory = 'System Management';
+        else if (query.includes('network') || query.includes('dns') || query.includes('adapter')) bestCategory = 'Networking';
+        else if (query.includes('security') || query.includes('acl') || query.includes('permission')) bestCategory = 'Security and Permissions';
+        else if (query.includes('variable') || query.includes('script') || query.includes('output')) bestCategory = 'Scripting and Variables';
+        // Find the category div
+        const cats = document.querySelectorAll('.category');
+        let catDiv = null;
+        cats.forEach(c => { if (c.querySelector('h2').textContent === bestCategory) catDiv = c; });
+        if (!catDiv) catDiv = cats[0];
+        // Add new card
+        const grid = catDiv.querySelector('.commands-grid');
+        const newCard = document.createElement('div');
+        newCard.className = 'command';
+        newCard.setAttribute('data-command', query);
+        newCard.innerHTML = `<h3>${query}</h3><p><strong>Description:</strong> [Add your description]</p><p class='example'><strong>Example:</strong> ${query}</p>`;
+        grid.appendChild(newCard);
+        // Modal/copy support
+        newCard.addEventListener('click', function(e) {
+          if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.tagName === 'TEXTAREA') return;
+          const example = newCard.querySelector('.example');
+          const script = example ? example.textContent.replace(/^Example:\s*/i, '') : '# No script found';
+          document.getElementById('scriptTextArea').value = script;
+          document.getElementById('copyScriptModal').classList.remove('hidden');
+        });
+        addBtn.remove();
+        searchInput.value = '';
+        commandCards.forEach(card => card.classList.remove('hidden'));
+      };
+      searchInput.parentNode.appendChild(addBtn);
+    }
+  } else if (addBtn) {
+    addBtn.remove();
+  }
+});
+</script>
+</body>
+</html>
